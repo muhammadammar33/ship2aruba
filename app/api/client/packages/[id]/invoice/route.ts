@@ -4,6 +4,8 @@ import { requireRole } from "@/lib/auth";
 import { uploadInvoiceToCloudinary } from "@/lib/cloudinary";
 import { prisma } from "@/lib/prisma";
 
+export const runtime = "nodejs";
+
 export async function POST(request: NextRequest, { params }: { params: { id: string } }) {
   const user = await requireRole(request, "client");
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

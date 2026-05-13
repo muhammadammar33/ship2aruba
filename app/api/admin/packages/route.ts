@@ -4,6 +4,8 @@ import { requireRole } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { serializePackage } from "@/lib/serializers";
 
+export const runtime = "nodejs";
+
 export async function POST(request: NextRequest) {
   const user = await requireRole(request, "admin");
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

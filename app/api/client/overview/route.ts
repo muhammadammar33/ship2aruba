@@ -3,6 +3,8 @@ import { requireRole } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { serializePackage, serializeShipRequest } from "@/lib/serializers";
 
+export const runtime = "nodejs";
+
 export async function GET(request: NextRequest) {
   const user = await requireRole(request, "client");
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

@@ -29,7 +29,7 @@ export function AuthCard({ role, title, subtitle, redirectTo }: AuthCardProps) {
     });
 
     if (!response.ok) {
-      const data = await response.json();
+      const data = await readJson(response);
       setError(data.error || "Invalid credentials for this portal.");
       return;
     }
@@ -87,4 +87,12 @@ export function AuthCard({ role, title, subtitle, redirectTo }: AuthCardProps) {
       </section>
     </main>
   );
+}
+
+async function readJson(response: Response): Promise<{ error?: string }> {
+  try {
+    return await response.json();
+  } catch {
+    return {};
+  }
 }

@@ -3,6 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireRole } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
+export const runtime = "nodejs";
+
 export async function POST(request: NextRequest) {
   const user = await requireRole(request, "client");
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
