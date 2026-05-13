@@ -35,7 +35,8 @@ Package forwarding platform with separate admin and client portals.
 Create `.env` from `.env.example`.
 
 ```bash
-DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE?schema=public"
+POSTGRES_PRISMA_URL="postgresql://postgres.PROJECT_REF:PASSWORD@POOLER_HOST:6543/postgres?pgbouncer=true&schema=public"
+POSTGRES_URL_NON_POOLING="postgresql://postgres:PASSWORD@db.PROJECT_REF.supabase.co:5432/postgres?schema=public"
 JWT_SECRET="replace-with-a-long-random-secret"
 CLOUDINARY_CLOUD_NAME=""
 CLOUDINARY_API_KEY=""
@@ -43,15 +44,17 @@ CLOUDINARY_API_SECRET=""
 CLOUDINARY_FOLDER="ship2aruba/invoices"
 ```
 
+For Vercel, Prisma uses `POSTGRES_PRISMA_URL`, which should be the Supabase pooler connection string. The direct Supabase host `db.PROJECT_REF.supabase.co:5432` may fail from Vercel serverless functions and should only be used as `POSTGRES_URL_NON_POOLING` for direct schema operations.
+
 Cloudinary values are required for invoice upload.
 
 ## Setup
 
 ```bash
-npm.cmd install
-npx.cmd prisma generate
-npm.cmd run db:seed
-npm.cmd run dev
+npm install
+npx prisma generate
+npm run db:seed
+npm run dev
 ```
 
 Open:
@@ -96,8 +99,8 @@ Client:
 ## Useful Commands
 
 ```bash
-npm.cmd run dev
-npm.cmd run build
-npm.cmd run db:seed
-npm.cmd run db:studio
+npm run dev
+npm run build
+npm run db:seed
+npm run db:studio
 ```
