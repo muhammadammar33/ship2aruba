@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.env
+.env*.local
+.docx_extract
+.docx_extract.zip
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+dev.log
+dev.err
+prisma/dev.db

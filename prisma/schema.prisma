@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  CLIENT
+}
+
+enum PackageStatus {
+  READY_FOR_INVOICE
+  PENDING_REVIEW
+  NEEDS_INVOICE
+  APPROVED
+  SHIPMENT_REQUESTED
+  SHIPPED
+}
+
+enum ShipRequestStatus {
+  OPEN
+  SHIPPED
+}
+
+model User {
+  id        String        @id @default(cuid())
+  name      String
+  email     String        @unique
+  password  String
+  role      Role
+  packages  Package[]
+  requests  ShipRequest[]
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+}
+
+model Package {
+  id             String          @id @default(cuid())
+  trackingNumber String          @unique
+  contents       String
+  weight         String
+  dimensions     String
+  arrivedAt      DateTime
+  status         PackageStatus   @default(READY_FOR_INVOICE)
+  adminNote      String?
+  clientId       String
+  client         User            @relation(fields: [clientId], references: [id])
+  invoice        Invoice?
+  history        StatusHistory[]
+  shipRequestId  String?
+  shipRequest    ShipRequest?    @relation(fields: [shipRequestId], references: [id])
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+}
+
+model Invoice {
+  id           String   @id @default(cuid())
+  packageId    String   @unique
+  package      Package  @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  fileName     String
+  url          String
+  publicId     String?
+  resourceType String
+  uploadedAt   DateTime @default(now())
+}
+
+model StatusHistory {
+  id        String   @id @default(cuid())
+  packageId String
+  package   Package  @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  label     String
+  createdAt DateTime @default(now())
+}
+
+model ShipRequest {
+  id                 String            @id @default(cuid())
+  clientId           String
+  client             User              @relation(fields: [clientId], references: [id])
+  packages           Package[]
+  deliveryPreference String
+  status             ShipRequestStatus @default(OPEN)
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+}
